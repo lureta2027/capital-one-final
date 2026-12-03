@@ -1,4 +1,4 @@
-
+import CreditCard from "./CreditCard";
 import { useState, useEffect } from "react";
 import { useAuth } from "react-oidc-context";
 import {
@@ -343,6 +343,9 @@ async function handleLogout() {
           </form>
         </section>
       )}
+
+      <CreditCard />
+
     </main>
   );
 }
