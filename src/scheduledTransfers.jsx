@@ -70,7 +70,7 @@ function ScheduledTransfers({
   }
 
   return (
-    <section>
+    <section className="schedule-panel">
       <h2>Schedule a Recurring Transfer</h2>
 
       {accounts.length < 2 ? (

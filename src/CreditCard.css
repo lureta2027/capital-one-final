@@ -1,234 +1,70 @@
-
-.credit-card-section {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 24px;
-  margin: 24px 0;
-  color: #1e293b;
-}
-
-.credit-card-section h2 {
-  margin: 0 0 24px;
-  color: #003b70;
-}
+.credit-card-section > h2 { margin-bottom: 24px; }
 
 .cc-visual {
-  background: linear-gradient(135deg, #003b70, #0078a8);
-  color: white;
-  border-radius: 16px;
-  padding: 28px;
-  max-width: 400px;
+  width: 100%;
+  max-width: 25rem;
   min-height: 210px;
-  box-shadow: 0 8px 20px rgba(0, 59, 112, 0.2);
-  margin-bottom: 24px;
-  box-sizing: border-box;
-}
-
-.cc-visual h3 {
-  font-size: 26px;
+  margin: 0 auto 24px;
+  padding: clamp(16px, 4vw, 28px);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--navy), #0078a8);
   color: white;
-  margin: 0 0 6px;
+  text-align: left;
+  box-shadow: 0 8px 20px #003b7033;
 }
 
-.cc-visual span {
-  font-size: 12px;
-  letter-spacing: 1px;
-}
+.cc-visual h3 { color: white; font-size: 1.45rem; margin-bottom: 5px; }
+.cc-visual span { font-size: .75rem; letter-spacing: .06em; }
 
 .cc-chip {
   width: 42px;
   height: 32px;
-  background: linear-gradient(135deg, #e8d7a1, #b49b60);
+  margin: 20px 0 14px;
   border-radius: 6px;
-  margin: 24px 0 16px;
+  background: linear-gradient(135deg, #e8d7a1, #b49b60);
 }
 
 .cc-number {
-  font-size: 23px;
-  letter-spacing: 3px;
-  font-family: monospace;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  font: clamp(.9rem, 3.8vw, 1.4rem)/1.2 monospace;
+  letter-spacing: .08em;
 }
 
-.cc-card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+.cc-card-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
 
-.cc-balances {
+.cc-balances, .cc-actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
   margin-bottom: 24px;
 }
 
-.cc-balances > div {
-  background: #f5f7fa;
-  border-radius: 10px;
+.cc-balances { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cc-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.cc-balances > div, .cc-actions form, .cc-application {
   padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--tint);
 }
 
-.cc-balances p {
-  color: #64748b;
-  font-size: 14px;
-  margin: 0 0 8px;
-}
-
-.cc-balances h3 {
-  font-size: 24px;
-  color: #003b70;
-  margin: 0;
-}
-
-.cc-utilization {
-  margin-bottom: 24px;
-}
-
-.cc-utilization p {
-  font-size: 14px;
-  color: #475569;
-}
+.cc-balances p, .cc-utilization p { color: var(--muted); font-size: .9rem; }
+.cc-balances h3 { margin-top: 6px; font-size: clamp(1.05rem, 3vw, 1.4rem); color: var(--navy); }
+.cc-utilization { margin-bottom: 24px; }
 
 .cc-utilization progress {
   width: 100%;
   height: 12px;
-  border: none;
-  border-radius: 8px;
-  overflow: hidden;
-  appearance: none;
+  accent-color: var(--blue);
 }
 
-.cc-utilization progress::-webkit-progress-bar {
-  background: #e2e8f0;
-}
+.cc-actions form, .cc-application { display: grid; gap: 12px; }
+.cc-application button { justify-self: center; }
 
-.cc-utilization progress::-webkit-progress-value {
-  background: #0078a8;
-  border-radius: 8px;
-}
+.cc-error, .cc-success { margin-bottom: 16px; padding: 12px; border-radius: 8px; }
+.cc-error { background: #fef2f2; color: #a61b29; }
+.cc-success { background: #f0fdf4; color: #166534; }
 
-.cc-utilization progress::-moz-progress-bar {
-  background: #0078a8;
-}
-
-.cc-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 24px;
-}
-
-.cc-actions form {
-  background: #f5f7fa;
-  padding: 20px;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.cc-actions h3 {
-  margin: 0;
-  color: #003b70;
-}
-
-.cc-actions input {
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 15px;
-  width: 100%;
-  box-sizing: border-box;
-  background: white;
-  color: #1e293b;
-}
-
-.credit-card-section button {
-  background: #003b70;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 12px 20px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.credit-card-section button:hover:not(:disabled) {
-  background: #005a9c;
-}
-
-.credit-card-section button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.credit-card-section .cc-lock-button {
-  background: white;
-  color: #003b70;
-  border: 1px solid #003b70;
-  width: 100%;
-}
-
-.credit-card-section .cc-lock-button:hover:not(:disabled) {
-  background: #eef5fb;
-}
-
-.cc-application {
-  padding: 30px;
-  text-align: center;
-  background: #f5f7fa;
-  border-radius: 10px;
-}
-
-.cc-application h3 {
-  color: #003b70;
-}
-
-.cc-error {
-  background: #fef2f2;
-  color: #b91c1c;
-  padding: 12px;
-  border-radius: 6px;
-}
-
-.cc-success {
-  background: #f0fdf4;
-  color: #166534;
-  padding: 12px;
-  border-radius: 6px;
-}
-
-@media (max-width: 600px) {
-  .cc-balances,
-  .cc-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .credit-card-section {
-    padding: 16px;
-  }
-
-  .cc-number {
-    font-size: 18px;
-  }
-}
-
-.cc-visual {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.cc-actions form {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  margin: 0;
-}
-
-.cc-actions {
-  width: 100%;
-  box-sizing: border-box;
+@media (max-width: 520px) {
+  .cc-balances, .cc-actions { grid-template-columns: 1fr; }
 }

@@ -92,3 +92,22 @@ aurora-layer.zip   Packaged dependency layer
 ## Build and deployment
 
 Run `npm run build` and deploy the generated `dist/` directory to your static hosting service. Register the deployed origin in Cognito and allow it in the API's CORS configuration. The AWS services must be provisioned separately.
+
+## Integrated dashboard
+
+Sign in at `http://localhost:5173/` with an existing demo user. The dashboard has four sections.
+
+- **Banking** shows the primary account and lets you open an additional account.
+- **Scheduled Transfers** uses the existing EventBridge Scheduler integration. Open a second account in Banking before creating a transfer.
+- **Bank Statements** generates a PDF for a selected account and date range through the deployed ECS Fargate worker.
+- **Credit Card** uses the existing Lightsail backend for card applications, simulated purchases, payments, and lock controls.
+
+Use the same local URL registered in Cognito and API Gateway. Both the local and hosted dashboards call the existing HTTP API, which allows `PATCH` from both origins for card lock and unlock.
+
+Generate the frontend build with `npm run build`.
+
+## Bank statements
+
+See the [bank statements demo guide](statements/README.md) for the ECS Fargate architecture, cost estimate, deployment instructions, and verification steps.
+
+See [HANDOFF.md](HANDOFF.md) for the three backend integrations and deployment entry points.

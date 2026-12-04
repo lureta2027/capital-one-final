@@ -157,3 +157,20 @@ export async function cancelScheduledTransfer(idToken, scheduleId) {
   }
   return data;
 }
+
+export async function requestBankStatement(idToken, path = "", { body, signal } = {}) {
+  const response = await fetch(`${API_URL}/bank-statements${path}`, {
+    method: body ? "POST" : "GET",
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+      ...(body && { "Content-Type": "application/json" }),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    signal,
+  });
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.error || result.message || "Bank statements are unavailable.");
+  }
+  return result;
+}

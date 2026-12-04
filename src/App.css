@@ -1,200 +1,169 @@
-
-/* Center the entire application */
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-}
-
 .banking-app {
-  width: 100%;
-  max-width: 700px;
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: 40px 24px;
-  box-sizing: border-box;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-/* Main content */
-
-.banking-app section {
-  width: 100%;
-}
-
-.banking-app h1 {
-  margin-bottom: 20px;
-}
-
-.banking-app h2 {
-  margin-top: 25px;
-  margin-bottom: 15px;
-}
-
-.banking-app p {
-  margin-bottom: 20px;
-}
-
-.banking-app hr {
-  width: 100%;
-  margin: 25px 0;
-  border: none;
-  border-top: 1px solid var(--border, #ccc);
-}
-
-/* Account balance card */
-
-.account-card {
-  width: 100%;
-  padding: 25px;
-  margin-bottom: 30px;
-  border: 1px solid var(--border, #ccc);
-  border-radius: 10px;
-  box-sizing: border-box;
-  text-align: center;
-}
-
-.account-card h1 {
-  font-size: 36px;
-  margin: 15px 0;
-}
-
-.account-card h3 {
-  margin-bottom: 10px;
-}
-
-/* Forms */
-
-.banking-app form {
-  width: 100%;
-  margin: 0 auto 24px;
-}
-
-.form-field {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 24px;
+  width: min(100%, 58rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 52px) clamp(14px, 4vw, 32px);
+  text-align: center;
 }
 
-.form-field label {
-  font-weight: 500;
-}
+.banking-app--entry { justify-content: center; }
 
-.banking-app input {
+.dashboard-header,
+.dashboard-panel,
+.credit-card-section {
   width: 100%;
-  max-width: 320px;
-  padding: 12px;
-  border: 1px solid var(--border, #ccc);
-  border-radius: 6px;
-  box-sizing: border-box;
-  font: inherit;
+  min-width: 0;
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 24px #163a5a0c;
 }
 
-.transaction-form {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
+.dashboard-header {
+  display: grid;
+  justify-items: center;
   gap: 12px;
+  border-top: 4px solid var(--navy);
 }
 
-/* Buttons */
+.dashboard-header p { color: var(--muted); overflow-wrap: anywhere; }
+.dashboard-panel > h2, .dashboard-panel > p { margin-bottom: 16px; }
 
 .banking-app button {
-  padding: 12px 20px;
-  border-radius: 6px;
+  min-height: 44px;
+  padding: 9px 17px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  color: white;
+  background: var(--navy);
+  font-weight: 650;
   cursor: pointer;
-  font: inherit;
 }
 
-.banking-app button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.banking-app button:hover:not(:disabled) { background: var(--blue); }
+.banking-app button:disabled { opacity: .55; cursor: not-allowed; }
+
+.banking-app .button-secondary,
+.banking-app .cc-lock-button {
+  background: white;
+  color: var(--navy);
 }
 
-/* Mobile screens */
-
-@media (max-width: 600px) {
-  .banking-app {
-    padding: 24px 16px;
-  }
-
-  .account-card h1 {
-    font-size: 30px;
-  }
-
-  .transaction-form {
-    flex-direction: column;
-  }
-
-  .transaction-form button {
-    width: 100%;
-    max-width: 320px;
-  }
-}
-
-.banking-app select {
-  width: 100%;
-  max-width: 320px;
-  padding: 12px;
-  border: 1px solid var(--border, #ccc);
-  border-radius: 6px;
-  box-sizing: border-box;
-  font: inherit;
-  background: inherit;
-}
+.banking-app .button-secondary:hover,
+.banking-app .cc-lock-button:hover:not(:disabled) { background: var(--tint); }
 
 .nav-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 6px;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
 }
 
-.nav-tabs button.tab-active {
+.nav-tabs button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--navy);
+}
+
+.nav-tabs button:hover:not(:disabled) { background: var(--tint); }
+.nav-tabs button.tab-active { background: var(--navy); color: white; }
+.nav-tabs button.tab-active:hover { background: var(--blue); }
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+.account-card {
+  display: grid;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.account-card > p { color: var(--muted); }
+.account-card .account-balance {
+  color: var(--navy);
+  font-size: clamp(1.6rem, 4vw, 2.15rem);
   font-weight: 700;
-  text-decoration: underline;
+  overflow-wrap: anywhere;
 }
 
-.schedule-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.banking-app input, .banking-app select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #a9bdcf;
+  border-radius: 8px;
+  color: var(--ink);
+  background: white;
+}
+
+.dashboard-panel form { max-width: 32rem; margin: 16px auto 24px; }
+.dashboard-panel form:last-child { margin-bottom: 0; }
+
+.form-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
   text-align: left;
 }
 
-.schedule-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  border: 1px solid var(--border, #ccc);
-  border-radius: 8px;
-}
+.form-field label { font-weight: 650; }
 
-.schedule-item p {
-  margin: 4px 0 0;
-  font-size: 0.9rem;
-}
-
-.schedule-actions {
+.transaction-form,
+.statement-actions {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
-.status-badge {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--border, #ccc);
+.transaction-form input { flex: 1 1 11rem; }
+.transaction-form button { flex: 0 0 auto; }
+
+.schedule-panel > h2, .schedule-panel > p { margin-bottom: 16px; }
+.schedule-panel hr { margin: 26px 0; border: 0; border-top: 1px solid var(--border); }
+.schedule-list { display: grid; gap: 12px; text-align: left; }
+.schedule-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+.schedule-item p { margin-top: 4px; color: var(--muted); }
+.schedule-actions { display: flex; align-items: center; gap: 8px; }
+.status-badge { border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: .8rem; font-weight: 650; }
+
+.statement-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bank-statements [role="alert"] { color: #a61b29; }
+.bank-statements [role="status"] { color: var(--navy); }
+
+@media (max-width: 620px) {
+  .nav-tabs button { padding-inline: 6px; font-size: .9rem; }
+}
+
+@media (max-width: 420px) {
+  .statement-dates { grid-template-columns: 1fr; gap: 0; }
+  .transaction-form > button { width: 100%; }
 }

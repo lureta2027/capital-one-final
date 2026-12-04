@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import BankStatements from "./BankStatements";
 import CreditCard from "./CreditCard";
 import { useAuth } from "react-oidc-context";
 import {
@@ -29,22 +30,30 @@ function App() {
   const [account, setAccount] = useState(null);
   const [subAccounts, setSubAccounts] = useState([]);
   const [schedules, setSchedules] = useState([]);
+  const [schedulesError, setSchedulesError] = useState("");
   const [activeTab, setActiveTab] = useState("banking");
 
   const [accountLoading, setAccountLoading] = useState(true);
   const [accountError, setAccountError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const loadAllData = useCallback(async (idToken) => {
+  const loadAllData = useCallback(async (idToken, signal) => {
     const primary = await getBankAccount(idToken);
+    if (signal?.aborted) return;
     setAccount(primary);
     if (primary) {
-      const [subs, scheds] = await Promise.all([
+      const [subs, scheds] = await Promise.allSettled([
         getSubAccounts(idToken),
         getScheduledTransfers(idToken),
       ]);
-      setSubAccounts(subs);
-      setSchedules(scheds);
+      if (signal?.aborted) return;
+      if (subs.status === "fulfilled") setSubAccounts(subs.value);
+      if (scheds.status === "fulfilled") setSchedules(scheds.value);
+      setSchedulesError(
+        subs.status === "rejected" ? subs.reason.message
+          : scheds.status === "rejected" ? scheds.reason.message
+          : ""
+      );
     } else {
       setSubAccounts([]);
       setSchedules([]);
@@ -61,25 +70,23 @@ function App() {
       return;
     }
 
-    let cancelled = false;
+    const controller = new AbortController();
     setAccount(null);
     setAccountLoading(true);
     setAccountError("");
 
-    loadAllData(auth.user.id_token)
+    loadAllData(auth.user.id_token, controller.signal)
       .catch((error) => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           console.error(error);
           setAccountError(error.message);
         }
       })
       .finally(() => {
-        if (!cancelled) setAccountLoading(false);
+        if (!controller.signal.aborted) setAccountLoading(false);
       });
 
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, [auth.isAuthenticated, auth.user?.id_token, loadAllData]);
 
   async function createAccount(e) {
@@ -222,10 +229,12 @@ function App() {
 
   if (!auth.isAuthenticated) {
     return (
-      <main className="banking-app">
-        <h1>Capital One Banking Demo</h1>
-        <p>Welcome to your online banking experience.</p>
-        <button onClick={() => auth.signinRedirect()}>Log In / Sign Up</button>
+      <main className="banking-app banking-app--entry">
+        <header className="dashboard-header">
+          <h1>Capital One Banking Demo</h1>
+          <p>Welcome to your online banking experience.</p>
+          <button onClick={() => auth.signinRedirect()}>Log In / Sign Up</button>
+        </header>
       </main>
     );
   }
@@ -243,21 +252,39 @@ function App() {
 
   return (
     <main className="banking-app">
-      <h1>Capital One Banking Demo</h1>
-      <p>Logged in as: {auth.user?.profile.email}</p>
-      <button onClick={handleLogout}>Log Out</button>
-      <hr />
+      <header className="dashboard-header">
+        <h1>Capital One Banking Demo</h1>
+        <p>Logged in as {auth.user?.profile.email}</p>
+        <button className="button-secondary" onClick={handleLogout}>Log Out</button>
+      </header>
 
-      {accountLoading ? (
+      <nav className="nav-tabs" aria-label="Dashboard sections">
+        {[
+          ["banking", "Banking"],
+          ...(account ? [["schedules", "Scheduled Transfers"], ["statements", "Bank Statements"]] : []),
+          ["credit", "Credit Card"],
+        ].map(([tab, label]) => (
+          <button key={tab} type="button"
+            className={activeTab === tab ? "tab-active" : ""}
+            aria-pressed={activeTab === tab}
+            onClick={() => setActiveTab(tab)}>
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      {activeTab === "credit" ? (
+        <CreditCard />
+      ) : accountLoading ? (
         <p>Loading your bank account...</p>
       ) : accountError ? (
-        <section>
+        <section className="dashboard-panel">
           <h2>Unable to load your account</h2>
           <p>{accountError}</p>
           <button onClick={() => window.location.reload()}>Try Again</button>
         </section>
       ) : !account ? (
-        <section>
+        <section className="dashboard-panel">
           <h2>Welcome! Let's Set Up Your Bank Account</h2>
           <p>Complete your information to open your first account.</p>
           <form onSubmit={createAccount}>
@@ -303,41 +330,20 @@ function App() {
           </form>
         </section>
       ) : (
-        <section>
-          <div className="nav-tabs">
-            <button
-              type="button"
-              className={activeTab === "banking" ? "tab-active" : ""}
-              onClick={() => setActiveTab("banking")}
-            >
-              Banking
-            </button>
-            <button
-              type="button"
-              className={activeTab === "schedules" ? "tab-active" : ""}
-              onClick={() => setActiveTab("schedules")}
-            >
-              Scheduled Transfers
-            </button>
-          </div>
-
+        <section className="dashboard-panel">
           {activeTab === "banking" ? (
             <>
               <h2>Welcome Back, {account.fullName}!</h2>
 
-              <div className="account-card">
-                <h3>Checking (Primary)</h3>
-                <p>Available Balance</p>
-                <h1>${(account.balanceCents / 100).toFixed(2)}</h1>
+              <div className="account-grid">
+                {allAccounts.map(({ id, label, balanceCents }) => (
+                  <div key={id} className="account-card">
+                    <h3>{label}</h3>
+                    <p>Available Balance</p>
+                    <p className="account-balance">${(balanceCents / 100).toFixed(2)}</p>
+                  </div>
+                ))}
               </div>
-
-              {subAccounts.map((sub) => (
-                <div key={sub.accountId} className="account-card">
-                  <h3>{sub.accountName}</h3>
-                  <p>Available Balance</p>
-                  <h1>${(sub.balanceCents / 100).toFixed(2)}</h1>
-                </div>
-              ))}
 
               <h2>Open Additional Account</h2>
               <form onSubmit={handleCreateSubAccount} className="transaction-form">
@@ -401,18 +407,21 @@ function App() {
                 </button>
               </form>
             </>
+          ) : activeTab === "schedules" ? (
+            <>
+              {schedulesError && <p role="alert">{schedulesError}</p>}
+              <ScheduledTransfers
+                idToken={auth.user.id_token}
+                accounts={allAccounts}
+                schedules={schedules}
+                onSchedulesChange={() => loadAllData(auth.user.id_token)}
+              />
+            </>
           ) : (
-            <ScheduledTransfers
-              idToken={auth.user.id_token}
-              accounts={allAccounts}
-              schedules={schedules}
-              onSchedulesChange={() => loadAllData(auth.user.id_token)}
-            />
+            <BankStatements key={auth.user.id_token} idToken={auth.user.id_token} />
           )}
         </section>
       )}
-
-      <CreditCard />
 
     </main>
   );
