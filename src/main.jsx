@@ -20,7 +20,9 @@ const cognitoAuthConfig = {
     );
   },
 };
-
+const onSigninCallback = () => {
+  window.history.replaceState({}, document.title, window.location.pathname);
+};
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <AuthProvider {...cognitoAuthConfig}>
