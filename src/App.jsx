@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import CreditCard from "./CreditCard";
 import { useAuth } from "react-oidc-context";
 import {
   createBankAccount,
@@ -410,6 +411,9 @@ function App() {
           )}
         </section>
       )}
+
+      <CreditCard />
+
     </main>
   );
 }
