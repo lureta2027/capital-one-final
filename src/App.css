@@ -139,3 +139,62 @@
     max-width: 320px;
   }
 }
+
+.banking-app select {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px;
+  border: 1px solid var(--border, #ccc);
+  border-radius: 6px;
+  box-sizing: border-box;
+  font: inherit;
+  background: inherit;
+}
+
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.nav-tabs button.tab-active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border, #ccc);
+  border-radius: 8px;
+}
+
+.schedule-item p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+
+.schedule-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border, #ccc);
+}
